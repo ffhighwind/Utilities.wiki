@@ -1,4 +1,4 @@
-# namespace IO
+# Utilities.IO
 ```
 using System;
 using System.IO;

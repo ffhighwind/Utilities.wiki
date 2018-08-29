@@ -1,4 +1,3 @@
-# Utilities.IO
 ```C#
 using System;
 using System.Data;

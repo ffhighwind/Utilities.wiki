@@ -42,9 +42,7 @@ public class Program
 
         // Iterating Files
         foreach (Person p in IO.Foreach<Person>(csvFilename)) {
-            foreach (Name p in list) {
-                Console.WriteLine(p);
-            }
+            Console.WriteLine(p);
         }
     }
 }

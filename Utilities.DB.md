@@ -32,7 +32,7 @@ public static class Program
             }
             List<string> tableNames = DB.GetTableNames(conn);
             foreach (string tableName in tableNames) {
-                DB.RemoveDuplicates(conn, "Persons", "Name", "Age");
+                DB.RemoveDuplicates(conn, tableName, "Name", "Age");
             }
             SchemaTable schema = DB.SelectSchema(conn, "SELECT TOP(1) * FROM " + tableNames[0]);
             foreach (SchemaTableColumn column in schema.Columns) {

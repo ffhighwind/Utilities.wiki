@@ -4,36 +4,46 @@ using System;
 using System.IO;
 using Utilities;
 
-public class Name
+public class Person
 {
-   public string Name { get; set; }
-   public override string ToString() { return Name; }
+    public string Name { get; set; }
+    public int Age { get; set; }
+    public override string ToString() { return string.Format("Person{{name: {0} age: {1}}}", Name, Age); }
 }
 
 public class Program
 {
     public static void Main() 
     {
-        string filename = "file.xlsx";
+        string xlsxFilename = "file.xlsx";
+        string csvFilename = "file.csv";
 
         // Writing Files
         using (DataTable table = new DataTable()) {
-            table.Columns[0].ColumnName = "Name";
+            table.Columns.Add("Name");
+            table.Columns.Add("Age", typeof(int));
             DataRow row = table.NewRow();
             row[0] = "John Smith";
+            row[1] = 26;
             table.Rows.Add(row);
             row = table.NewRow();
             row[0] = "Jane Doe";
+            row[1] = 32;
             table.Rows.Add(row);
-            table.WriteXlsx(filename);
+            table.WriteXlsx(xlsxFilename);
         }
 
         // Reading Files
-        if(IO.IsAvailable(filename)) {
-            List<Name> list = new List<Name>();
-            list.Read(filename);
-            foreach (Name name in list) {
-                Console.WriteLine(name);
+        if(IO.IsAvailable(xlsxFilename)) {
+            List<Person> list = new List<Person>();
+            list.Read(xlsxFilename);
+            list.WriteCsv(csvFilename);
+        }
+
+        // Iterating Files
+        foreach (Person p in IO.Foreach<Person>(csvFilename)) {
+            foreach (Name p in list) {
+                Console.WriteLine(p);
             }
         }
     }

@@ -2,10 +2,11 @@
 For database access using Dapper-like queries.
 
 ```C#
-using namespace System;
-using namespace System.Linq;
-using namespace System.Data;
-using namespace Utilities;
+using System;
+using System.Data;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using Utilities;
 
 namespace Test {
 
@@ -29,15 +30,15 @@ public static class Program
                 persons = DB.Query<Person>(conn, 
                     "SELECT Name, Age FROM Persons WHERE Age > @age", new { age = 15 });
             }
-            List<string> tableNames = DB.GetTableNames(conn).ToList();
+            List<string> tableNames = DB.GetTableNames(conn);
             foreach (string tableName in tableNames) {
                 DB.RemoveDuplicates(conn, "Persons", "Name", "Age");
             }
-            SchemaTable schema = DB.SelectSchema("SELECT TOP(1) * FROM " + tableNames[0]);
+            SchemaTable schema = DB.SelectSchema(conn, "SELECT TOP(1) * FROM " + tableNames[0]);
             foreach (SchemaTableColumn column in schema.Columns) {
                 Console.WriteLine("name: {0} ordinal: {1}", column.Name, column.Ordinal);
             }
-            using (DataTable table = DB.CreateDataTable(tableNames[0])) {
+            using (DataTable table = DB.CreateDataTable(conn, tableNames[0])) {
                 foreach (DataColumn column in table.Columns) {
                     Console.WriteLine("name: {0} ordinal: {1}", column.ColumnName, column.Ordinal);
                 }

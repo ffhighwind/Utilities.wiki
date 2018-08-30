@@ -23,7 +23,6 @@ public static class Program
         string xlsxFilename = "file.xlsx";
         string csvFilename = "file.csv";
 
-        // Writing Files
         using (DataTable table = new DataTable()) {
             table.Columns.Add("Name");
             table.Columns.Add("Age", typeof(int));
@@ -35,17 +34,23 @@ public static class Program
             row[0] = "Jane Doe";
             row[1] = 32;
             table.Rows.Add(row);
-            table.WriteXlsx(xlsxFilename); // Write XLSX
+
+            // Write to a file
+            table.WriteXlsx(xlsxFilename);
         }
 
         // Reading Files
         if(IO.IsAvailable(xlsxFilename)) {
             List<Person> list = new List<Person>();
+
+            // Read from a file
             list.Read(xlsxFilename);
-            list.WriteCsv(csvFilename); // Write CSV
+
+            // Write to a file
+            list.WriteCsv(csvFilename);
         }
 
-        // Iterating Files
+        // Iterate a file
         foreach (Person p in IO.Foreach<Person>(csvFilename)) {
             Console.WriteLine(p);
         }

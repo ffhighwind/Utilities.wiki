@@ -39,7 +39,7 @@ public static class Program
             table.WriteXlsx(xlsxFilename);
         }
 
-        // Reading Files
+        // Check if a file can be opened for reading/writing
         if(IO.IsAvailable(xlsxFilename)) {
             List<Person> list = new List<Person>();
 

@@ -35,14 +35,14 @@ public static class Program
             row[0] = "Jane Doe";
             row[1] = 32;
             table.Rows.Add(row);
-            table.WriteXlsx(xlsxFilename);
+            table.WriteXlsx(xlsxFilename); // Write XLSX
         }
 
         // Reading Files
         if(IO.IsAvailable(xlsxFilename)) {
             List<Person> list = new List<Person>();
             list.Read(xlsxFilename);
-            list.WriteCsv(csvFilename);
+            list.WriteCsv(csvFilename); // Write CSV
         }
 
         // Iterating Files

@@ -1,0 +1,1 @@
+[https://github.com/ffhighwind/Utilities/blob/master/UnitTests/Convert.cs](https://github.com/ffhighwind/Utilities/blob/master/UnitTests/Convert.cs)
